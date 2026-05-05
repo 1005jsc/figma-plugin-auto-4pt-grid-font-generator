@@ -91,3 +91,34 @@ manifest.json
 - 피그마 플러그인 메인 스레드에서 무거운 루프를 돌릴 때 UI가 Freezing 되지 않도록 `setTimeout`이나 배치 처리를 고려할 것.
 - 4의 배수 그리드 원칙을 벗어나는 수동 line-height 입력을 지양할 것.
 - 높이 측정용 임시 텍스트 노드는 반드시 측정 후 `.remove()`로 정리할 것.
+
+## 7. 피그마 플러그인 JS 문법 제한 사항
+
+피그마 플러그인 샌드박스 환경은 최신 JavaScript 문법을 모두 지원하지 않음. 다음 문법들은 **사용 금지**:
+
+### Optional Chaining (`?.`) 사용 금지
+```typescript
+// ❌ 금지 - Syntax error 발생
+const modeId = collection.modes[0]?.modeId;
+
+// ✅ 대안 - 명시적 조건 검사
+if (!collection.modes[0] || !collection.modes[0].modeId) {
+    throw new Error("모드가 없습니다.");
+}
+const modeId = collection.modes[0].modeId;
+```
+
+### Nullish Coalescing (`??`) 사용 주의
+```typescript
+// ❌ 지원 안 될 수 있음
+const value = data ?? defaultValue;
+
+// ✅ 대안
+const value = data !== null && data !== undefined ? data : defaultValue;
+```
+
+### 빌드 명령어
+```bash
+# code.ts 빌드 + ui.html 복사를 한 번에 실행
+bun run build
+```
