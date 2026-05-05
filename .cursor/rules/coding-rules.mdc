@@ -1,0 +1,93 @@
+---
+alwaysApply: true
+---
+
+# 앱 이름: auto-4pt-grid-font-generator
+
+4pt 그리드 기반 텍스트 스타일 자동 생성 피그마 플러그인
+
+## 1. 기술 스택 (Tech Stack)
+
+- Runtime: Bun
+- Language: TypeScript
+- API: Figma Plugin API (Desktop App)
+- Build: `bun build`를 사용하여 `src/code.ts`를 `dist/code.js`로 컴파일
+
+## 2. 플러그인 기능 명세
+
+### 입력값 (Input)
+| 항목 | 설명 |
+|------|------|
+| 언어 | Kr, En, Jp 중 선택 |
+| 폰트 | 피그마에 등록된 폰트 (Family) 선택 |
+| Font Weight | 선택한 폰트가 지원하는 모든 weight를 자동으로 가져옴 |
+| Font Size 범위 | 시작값 8px, 2px씩 증가 (예: 8, 10, 12, 14...) |
+
+### 핵심 로직 (Process)
+1. **텍스트 박스 생성**: 선택한 폰트와 font-size로 임시 텍스트 노드 생성
+2. **Auto 높이 측정**: line-height가 'Auto'일 때의 실제 높이값 획득
+3. **4pt 그리드 계산**: `Math.ceil((autoHeight + 0.01) / 4) * 4` 공식으로 가장 작은 4의 배수 산출
+4. **Line-height 적용**: 계산된 값을 line-height로 설정
+5. **Weight 자동 감지**: `figma.listAvailableFontsAsync()`로 해당 폰트의 사용 가능한 모든 weight를 가져옴
+6. **스타일 생성**: 위 과정을 모든 weight × 모든 font-size 조합에 대해 반복
+
+### 스타일 명명 규칙
+```
+{Language}/{Font Name}/{Font Weight}/{Font Size}
+```
+예시: `Kor/Pretendard/Bold/16`, `Eng/Inter/Medium/14`
+
+### 출력값 (Output) - JSON 구조
+```json
+{
+  "font": {
+    "{FontName}": {
+      "{Weight}": {
+        "{Size}px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": number,
+            "fontFamily": string,
+            "fontWeight": number,
+            "lineHeight": number,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## 3. 피그마 플러그인 핵심 규칙
+
+- **폰트 로드**: 모든 텍스트 스타일 작업 전 `await figma.loadFontAsync(fontName)`를 반드시 선행할 것.
+- **Weight 자동 감지**: `figma.listAvailableFontsAsync()`로 해당 폰트 family의 사용 가능한 style(weight)을 동적으로 가져올 것.
+- **성능 최적화**: 대량의 스타일 생성 시 `figma.createText()`를 통한 높이 측정 후 즉시 `.remove()` 하여 메모리 누수를 방지할 것.
+- **UI 통신**: `figma.ui.onmessage`와 `parent.postMessage`를 사용하여 code.ts ↔ ui.html 간 통신.
+
+## 4. 코드 작성 스타일
+
+- **TypeScript**: 모든 변수와 함수에 인터페이스/타입 정의를 필수적으로 적용 (Strict mode).
+- **비동기 처리**: 피그마 API는 대부분 비동기이므로 `async/await` 패턴을 정확히 사용하고, 에러 핸들링(`try-catch`)을 포함할 것.
+- **사용자 알림**: 성공 시 `figma.notify("✅ 메시지")`, 에러 시 `figma.notify("❌ 에러내용", { error: true })` 사용.
+
+## 5. 파일 구조
+```
+src/
+├── code.ts      # 피그마 플러그인 메인 로직 (sandbox)
+└── ui.html      # 사용자 인터페이스 (iframe)
+dist/
+├── code.js      # 빌드된 결과물
+└── ui.html
+manifest.json
+```
+
+## 6. 금지 사항
+
+- 피그마 플러그인 메인 스레드에서 무거운 루프를 돌릴 때 UI가 Freezing 되지 않도록 `setTimeout`이나 배치 처리를 고려할 것.
+- 4의 배수 그리드 원칙을 벗어나는 수동 line-height 입력을 지양할 것.
+- 높이 측정용 임시 텍스트 노드는 반드시 측정 후 `.remove()`로 정리할 것.

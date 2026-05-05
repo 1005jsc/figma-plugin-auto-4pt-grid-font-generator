@@ -1,0 +1,15 @@
+{
+  "name": "auto-4pt-grid-font-generator",
+  "version": "1.0.0",
+  "description": "Figma plugin that generates 4pt grid-based text styles with automatic line-height calculation",
+  "scripts": {
+    "build": "bun run build:code && bun run build:ui",
+    "build:code": "bun build src/code.ts --outdir dist --target browser",
+    "build:ui": "cp src/ui.html dist/ui.html",
+    "watch": "bun run build:code --watch"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.100.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "font": {
+    "Dotum": {
+      "Bold": {
+        "40px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 40,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 48,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "32px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 32,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 40,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "28px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 28,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 36,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "24px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 24,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 32,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "22px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 22,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 28,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "20px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 20,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 28,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "18px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 18,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 24,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "16px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 16,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 24,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "14px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 14,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 20,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "12px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 12,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 700,
+            "lineHeight": 16,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        }
+      },
+      "Medium": {
+        "40px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 40,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 500,
+            "lineHeight": 48,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "20px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 20,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 500,
+            "lineHeight": 28,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "16px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 14,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 500,
+            "lineHeight": 20,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "15px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 15,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 500,
+            "lineHeight": 22,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "14px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 14,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 500,
+            "lineHeight": 20,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        }
+      },
+      "Light": {
+        "40px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 40,
+            "fontFamily": "KoPubWorldDotum_Pro",
+            "fontWeight": 300,
+            "lineHeight": 48,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        }
+      }
+    },
+    "Batang": {
+      "Bold": {
+        "40px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 40,
+            "fontFamily": "KoPubWorldBatang_Pro",
+            "fontWeight": 700,
+            "lineHeight": 48,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "20px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 20,
+            "fontFamily": "KoPubWorldBatang_Pro",
+            "fontWeight": 700,
+            "lineHeight": 28,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "18px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 18,
+            "fontFamily": "KoPubWorldBatang_Pro",
+            "fontWeight": 700,
+            "lineHeight": 24,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        }
+      },
+      "Medium": {
+        "40px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 40,
+            "fontFamily": "KoPubWorldBatang_Pro",
+            "fontWeight": 500,
+            "lineHeight": 48,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "18px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 18,
+            "fontFamily": "KoPubWorldBatang_Pro",
+            "fontWeight": 500,
+            "lineHeight": 24,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        },
+        "16px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 16,
+            "fontFamily": "KoPubWorldBatang_Pro",
+            "fontWeight": 500,
+            "lineHeight": 24,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        }
+      },
+      "Light": {
+        "40px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 40,
+            "fontFamily": "KoPubWorldBatang_Pro",
+            "fontWeight": 300,
+            "lineHeight": 48,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        }
+      }
+    },
+    "BlackHanSans": {
+      "Regular": {
+        "56px": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 56,
+            "fontFamily": "Black Han Sans",
+            "fontWeight": 400,
+            "lineHeight": 64,
+            "letterSpacing": 0,
+            "textDecoration": "none",
+            "textCase": "none",
+            "paragraphSpacing": 0
+          }
+        }
+      }
+    }
+  }
+}

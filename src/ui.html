@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      padding: 16px;
+      background: #fff;
+    }
+    h1 { font-size: 14px; font-weight: 600; margin-bottom: 16px; color: #333; }
+    .field { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 4px; color: #333; font-weight: 500; }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: #18a0fb;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+    .row .field { flex: 1; }
+    .size-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .size-row input { width: 70px; }
+    .size-row span { color: #666; font-size: 11px; }
+    .weights-preview {
+      margin-top: 8px;
+      padding: 10px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #666;
+      max-height: 80px;
+      overflow-y: auto;
+    }
+    .weights-preview .weight-tag {
+      display: inline-block;
+      background: #e0e0e0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin: 2px;
+      font-size: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #18a0fb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+    button:hover { background: #0d8ce9; }
+    button:disabled { background: #ccc; cursor: not-allowed; }
+    .progress {
+      margin-top: 12px;
+      display: none;
+    }
+    .progress.show { display: block; }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #18a0fb;
+      width: 0%;
+      transition: width 0.2s;
+    }
+    .progress-text {
+      font-size: 11px;
+      color: #666;
+      margin-top: 6px;
+      text-align: center;
+    }
+    .result {
+      margin-top: 16px;
+      display: none;
+    }
+    .result.show { display: block; }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .result-header h2 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+    }
+    .action-btn {
+      padding: 6px 12px;
+      font-size: 11px;
+      width: auto;
+      margin: 0;
+    }
+    .action-btn.secondary {
+      background: #333;
+    }
+    .action-btn.secondary:hover {
+      background: #555;
+    }
+    .action-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .collection-field {
+      margin-top: 10px;
+    }
+    .collection-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    .collection-field input:focus {
+      outline: none;
+      border-color: #18a0fb;
+    }
+    .collection-field label {
+      display: block;
+      margin-bottom: 4px;
+      color: #333;
+      font-weight: 500;
+      font-size: 11px;
+    }
+    .json-preview {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 12px;
+      border-radius: 6px;
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 10px;
+      max-height: 150px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #18a0fb;
+      text-align: center;
+    }
+    .font-search-container {
+      position: relative;
+    }
+    .font-search-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    .font-search-input:focus {
+      outline: none;
+      border-color: #18a0fb;
+    }
+    .font-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: 200px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .font-dropdown.show {
+      display: block;
+    }
+    .font-option {
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.1s;
+    }
+    .font-option:hover {
+      background: #f0f9ff;
+    }
+    .font-option.selected {
+      background: #18a0fb;
+      color: #fff;
+    }
+    .font-option-highlight {
+      background: #fff3cd;
+    }
+    .no-results {
+      padding: 12px;
+      text-align: center;
+      color: #999;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <h1>4pt Grid Font Style Generator</h1>
+
+  <div class="field">
+    <label>Language</label>
+    <select id="language">
+      <option value="Kor">Korean (Kor)</option>
+      <option value="Eng">English (Eng)</option>
+      <option value="Jpn">Japanese (Jpn)</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Font Family</label>
+    <div class="font-search-container">
+      <input type="text" class="font-search-input" id="fontSearchInput" placeholder="Search fonts..." autocomplete="off" />
+      <input type="hidden" id="fontFamily" />
+      <div class="font-dropdown" id="fontDropdown"></div>
+    </div>
+    <div class="weights-preview" id="weightsPreview" style="display: none;">
+      <strong>Available Weights:</strong>
+      <div id="weightsList"></div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Font Size Range (px)</label>
+    <div class="size-row">
+      <input type="number" id="fontSizeMin" value="8" min="4" max="200" />
+      <span>~</span>
+      <input type="number" id="fontSizeMax" value="72" min="4" max="200" />
+      <span>step:</span>
+      <input type="number" id="fontSizeStep" value="2" min="1" max="10" />
+    </div>
+  </div>
+
+  <button id="generateBtn">Generate JSON</button>
+
+  <div class="progress" id="progress">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">Preparing...</div>
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-header">
+      <h2>Generated JSON</h2>
+    </div>
+    <pre class="json-preview" id="jsonPreview"></pre>
+    <div class="collection-field">
+      <label>Variable Collection Name</label>
+      <input type="text" id="collectionName" value="Typography" placeholder="Collection name..." />
+    </div>
+    <div class="result-actions">
+      <button class="action-btn" id="registerBtn">Styles에 등록하기</button>
+      <button class="action-btn secondary" id="downloadBtn">JSON 다운로드</button>
+    </div>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <script>
+    const languageSelect = document.getElementById('language');
+    const fontSearchInput = document.getElementById('fontSearchInput');
+    const fontFamilyInput = document.getElementById('fontFamily');
+    const fontDropdown = document.getElementById('fontDropdown');
+    const weightsPreview = document.getElementById('weightsPreview');
+    const weightsList = document.getElementById('weightsList');
+    const fontSizeMin = document.getElementById('fontSizeMin');
+    const fontSizeMax = document.getElementById('fontSizeMax');
+    const fontSizeStep = document.getElementById('fontSizeStep');
+    const generateBtn = document.getElementById('generateBtn');
+    const progress = document.getElementById('progress');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const result = document.getElementById('result');
+    const jsonPreview = document.getElementById('jsonPreview');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const collectionNameInput = document.getElementById('collectionName');
+    const status = document.getElementById('status');
+
+    let generatedJson = null;
+    let currentWeights = [];
+    let allFonts = [];
+    let selectedIndex = -1;
+
+    parent.postMessage({ pluginMessage: { type: 'get-fonts' } }, '*');
+
+    function renderFontDropdown(fonts, searchTerm = '') {
+      fontDropdown.innerHTML = '';
+      selectedIndex = -1;
+
+      if (fonts.length === 0) {
+        fontDropdown.innerHTML = '<div class="no-results">No fonts found</div>';
+        return;
+      }
+
+      fonts.forEach((font, index) => {
+        const div = document.createElement('div');
+        div.className = 'font-option';
+        div.dataset.value = font;
+        div.dataset.index = index;
+
+        if (searchTerm) {
+          const regex = new RegExp(`(${searchTerm})`, 'gi');
+          div.innerHTML = font.replace(regex, '<strong>$1</strong>');
+        } else {
+          div.textContent = font;
+        }
+
+        div.addEventListener('click', () => selectFont(font));
+        fontDropdown.appendChild(div);
+      });
+    }
+
+    function selectFont(fontName) {
+      fontSearchInput.value = fontName;
+      fontFamilyInput.value = fontName;
+      fontDropdown.classList.remove('show');
+      
+      if (fontName) {
+        parent.postMessage({ pluginMessage: { type: 'get-weights', fontFamily: fontName } }, '*');
+      } else {
+        weightsPreview.style.display = 'none';
+      }
+    }
+
+    function filterFonts(searchTerm) {
+      if (!searchTerm) {
+        return allFonts.slice(0, 50);
+      }
+      const lower = searchTerm.toLowerCase();
+      return allFonts.filter(font => font.toLowerCase().includes(lower)).slice(0, 50);
+    }
+
+    fontSearchInput.addEventListener('focus', () => {
+      const filtered = filterFonts(fontSearchInput.value);
+      renderFontDropdown(filtered, fontSearchInput.value);
+      fontDropdown.classList.add('show');
+    });
+
+    fontSearchInput.addEventListener('input', (e) => {
+      const searchTerm = e.target.value;
+      const filtered = filterFonts(searchTerm);
+      renderFontDropdown(filtered, searchTerm);
+      fontDropdown.classList.add('show');
+      
+      fontFamilyInput.value = '';
+      weightsPreview.style.display = 'none';
+    });
+
+    fontSearchInput.addEventListener('keydown', (e) => {
+      const options = fontDropdown.querySelectorAll('.font-option');
+      
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedIndex = Math.min(selectedIndex + 1, options.length - 1);
+        updateSelection(options);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedIndex = Math.max(selectedIndex - 1, 0);
+        updateSelection(options);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (selectedIndex >= 0 && options[selectedIndex]) {
+          selectFont(options[selectedIndex].dataset.value);
+        }
+      } else if (e.key === 'Escape') {
+        fontDropdown.classList.remove('show');
+      }
+    });
+
+    function updateSelection(options) {
+      options.forEach((opt, i) => {
+        opt.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          opt.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.font-search-container')) {
+        fontDropdown.classList.remove('show');
+      }
+    });
+
+    generateBtn.addEventListener('click', () => {
+      const fontFamily = fontFamilyInput.value;
+      if (!fontFamily) {
+        status.textContent = 'Please select a font family.';
+        return;
+      }
+
+      const min = parseInt(fontSizeMin.value);
+      const max = parseInt(fontSizeMax.value);
+      const step = parseInt(fontSizeStep.value);
+
+      if (min >= max) {
+        status.textContent = 'Min size must be less than max size.';
+        return;
+      }
+
+      parent.postMessage({
+        pluginMessage: {
+          type: 'generate',
+          language: languageSelect.value,
+          fontFamily,
+          fontSizeMin: min,
+          fontSizeMax: max,
+          fontSizeStep: step
+        }
+      }, '*');
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (!generatedJson) return;
+
+      const fontFamily = fontFamilyInput.value;
+      const language = languageSelect.value;
+      const blob = new Blob([JSON.stringify(generatedJson, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${language}-${fontFamily}-styles.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    registerBtn.addEventListener('click', () => {
+      if (!generatedJson) {
+        status.textContent = 'Please generate styles first.';
+        return;
+      }
+
+      const collectionName = collectionNameInput.value.trim();
+      if (!collectionName) {
+        status.textContent = 'Please enter a collection name.';
+        return;
+      }
+
+      parent.postMessage({
+        pluginMessage: {
+          type: 'register-styles',
+          data: generatedJson,
+          collectionName
+        }
+      }, '*');
+    });
+
+    window.onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      if (!msg) return;
+
+      if (msg.type === 'fonts-list') {
+        allFonts = msg.fonts;
+        fontSearchInput.placeholder = `Search ${allFonts.length} fonts...`;
+      }
+
+      if (msg.type === 'weights-list') {
+        currentWeights = msg.weights;
+        weightsList.innerHTML = '';
+        msg.weights.forEach(w => {
+          const tag = document.createElement('span');
+          tag.className = 'weight-tag';
+          tag.textContent = w.style;
+          weightsList.appendChild(tag);
+        });
+        weightsPreview.style.display = 'block';
+      }
+
+      if (msg.type === 'generation-start') {
+        generateBtn.disabled = true;
+        progress.classList.add('show');
+        result.classList.remove('show');
+        progressFill.style.width = '0%';
+        progressText.textContent = 'Starting...';
+        status.textContent = '';
+      }
+
+      if (msg.type === 'progress') {
+        const percent = Math.round((msg.current / msg.total) * 100);
+        progressFill.style.width = percent + '%';
+        progressText.textContent = msg.message;
+      }
+
+      if (msg.type === 'generation-complete') {
+        generateBtn.disabled = false;
+        progress.classList.remove('show');
+        result.classList.add('show');
+        generatedJson = msg.json;
+        jsonPreview.textContent = JSON.stringify(msg.json, null, 2);
+        status.textContent = `✅ ${msg.styleCount} styles generated!`;
+      }
+
+      if (msg.type === 'generation-error') {
+        generateBtn.disabled = false;
+        progress.classList.remove('show');
+        status.textContent = '❌ Error: ' + msg.error;
+      }
+
+      if (msg.type === 'register-start') {
+        registerBtn.disabled = true;
+        downloadBtn.disabled = true;
+        progress.classList.add('show');
+        progressFill.style.width = '0%';
+        progressText.textContent = 'Registering styles...';
+        status.textContent = '';
+      }
+
+      if (msg.type === 'register-progress') {
+        const percent = Math.round((msg.current / msg.total) * 100);
+        progressFill.style.width = percent + '%';
+        progressText.textContent = msg.message;
+      }
+
+      if (msg.type === 'register-complete') {
+        registerBtn.disabled = false;
+        downloadBtn.disabled = false;
+        progress.classList.remove('show');
+        status.textContent = `✅ ${msg.createdCount}개 생성, ${msg.updatedCount}개 업데이트 완료!`;
+      }
+
+      if (msg.type === 'register-error') {
+        registerBtn.disabled = false;
+        downloadBtn.disabled = false;
+        progress.classList.remove('show');
+        status.textContent = '❌ Register Error: ' + msg.error;
+      }
+    };
+  </script>
+</body>
+</html>
