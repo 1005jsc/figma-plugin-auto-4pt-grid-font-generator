@@ -256,6 +256,11 @@
   </div>
 
   <div class="field">
+    <label>Text Style 이름</label>
+    <input type="text" class="font-search-input" id="styleNameInput" placeholder="Font Family 이름 사용" autocomplete="off" />
+  </div>
+
+  <div class="field">
     <label>Font Size Range (px)</label>
     <div class="size-row">
       <input type="number" id="fontSizeMin" value="8" min="4" max="200" />
@@ -299,6 +304,7 @@
     const fontDropdown = document.getElementById('fontDropdown');
     const weightsPreview = document.getElementById('weightsPreview');
     const weightsList = document.getElementById('weightsList');
+    const styleNameInput = document.getElementById('styleNameInput');
     const fontSizeMin = document.getElementById('fontSizeMin');
     const fontSizeMax = document.getElementById('fontSizeMax');
     const fontSizeStep = document.getElementById('fontSizeStep');
@@ -351,6 +357,8 @@
       fontSearchInput.value = fontName;
       fontFamilyInput.value = fontName;
       fontDropdown.classList.remove('show');
+      
+      styleNameInput.placeholder = fontName || 'Font Family 이름 사용';
       
       if (fontName) {
         parent.postMessage({ pluginMessage: { type: 'get-weights', fontFamily: fontName } }, '*');
@@ -435,11 +443,14 @@
         return;
       }
 
+      const styleName = styleNameInput.value.trim() || fontFamily;
+
       parent.postMessage({
         pluginMessage: {
           type: 'generate',
           language: languageSelect.value,
           fontFamily,
+          styleName,
           fontSizeMin: min,
           fontSizeMax: max,
           fontSizeStep: step

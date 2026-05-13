@@ -25,6 +25,7 @@ interface GenerateMessage {
     type: 'generate';
     language: 'Kor' | 'Eng' | 'Jpn';
     fontFamily: string;
+    styleName: string;
     fontSizeMin: number;
     fontSizeMax: number;
     fontSizeStep: number;
@@ -256,6 +257,7 @@ async function measureAutoLineHeight(fontName: FontName, fontSize: number): Prom
 async function generateStyles(
     language: string,
     fontFamily: string,
+    styleName: string,
     fontSizeMin: number,
     fontSizeMax: number,
     fontSizeStep: number
@@ -265,7 +267,7 @@ async function generateStyles(
     const fontStyles: Record<string, Record<string, unknown>> = {};
     const jsonOutput = {
         font: {
-            [fontFamily]: fontStyles
+            [styleName]: fontStyles
         }
     };
 
@@ -292,7 +294,7 @@ async function generateStyles(
             const autoHeight = await measureAutoLineHeight(fontName, fontSize);
             const lineHeight = calculate4ptLineHeight(autoHeight);
 
-            const styleName = `${language}/${fontFamily}/${weightName}/${fontSize}`;
+            const styleFullName = `${language}/${styleName}/${weightName}/${fontSize}`;
             const styleValue: FontStyleValue = {
                 fontSize,
                 fontFamily,
@@ -304,7 +306,7 @@ async function generateStyles(
                 paragraphSpacing: 0
             };
 
-            styles.push({ name: styleName, value: styleValue });
+            styles.push({ name: styleFullName, value: styleValue });
 
             weightStyles[`${fontSize}px`] = {
                 type: 'custom-fontStyle',
@@ -344,6 +346,7 @@ figma.ui.onmessage = async (msg: PluginMessage) => {
             const { styles, json } = await generateStyles(
                 msg.language,
                 msg.fontFamily,
+                msg.styleName,
                 msg.fontSizeMin,
                 msg.fontSizeMax,
                 msg.fontSizeStep
